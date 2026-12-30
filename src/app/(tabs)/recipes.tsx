@@ -1,5 +1,7 @@
+import { useLocalSearchParams } from 'expo-router';
 import { EmptyScreen } from '@/components/EmptyScreen';
 
 export default function RecipesScreen() {
-  return <EmptyScreen title="나의 레시피 보관함" description="캡처 이미지 저장 기능을 준비하고 있어요." />;
+  const { category } = useLocalSearchParams<{category?:string}>();
+  return <EmptyScreen title={category ? category + ' 레시피' : '전체 레시피'} description="아직 저장한 레시피가 없어요." />;
 }
